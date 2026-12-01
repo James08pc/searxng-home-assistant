@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.25
+
+- Statistiques des moteurs activées (`enable_metrics: true`) : la page « Statistiques des moteurs »
+  affiche temps de réponse et erreurs. Données locales, remises à zéro à chaque redémarrage.
+
 ## 1.0.24
 
 - Nouvelle option `contact_url` (par défaut : l'URL de ce dépôt). Sans elle, Wikipedia,

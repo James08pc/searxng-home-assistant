@@ -6,7 +6,7 @@ general:
   debug: false
   instance_name: "SearXNG"
   contact_url: false
-  enable_metrics: false
+  enable_metrics: true
 
 search:
   safe_search: 0
