@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.24
+
+- Nouvelle option `contact_url` (par défaut : l'URL de ce dépôt). Sans elle, Wikipedia,
+  Wikidata et OpenStreetMap refusaient de se charger.
+
 ## 1.0.23
 
 - Dépôt recréé sous `James08pc/searxng-home-assistant` (fork de `tmoreton/searxng-home-assistant`).

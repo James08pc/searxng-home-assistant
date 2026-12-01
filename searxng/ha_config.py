@@ -10,7 +10,8 @@ import yaml
 OPTIONS_PATH = "/data/options.json"
 SECRET_PATH = "/data/secret_key"
 BASE_PATH = "/usr/local/searxng/ha/settings.base.yml"
-TARGET_PATH = os.environ.get("SEARXNG_SETTINGS_PATH", "/etc/searxng/settings.yml")
+DEFAULT_CONTACT_URL = "https://github.com/James08pc/searxng-home-assistant"
+TARGET_PATH =os.environ.get("SEARXNG_SETTINGS_PATH", "/etc/searxng/settings.yml")
 
 # add-on option -> SearXNG engine name(s)
 ENGINES = {
@@ -93,6 +94,10 @@ def main():
     if language:
         settings["search"]["default_lang"] = language
         settings["ui"]["default_locale"] = language.split("-")[0]
+
+    # Wikipedia, Wikidata and OpenStreetMap refuse to load without a contact URL
+    contact_url = (opts.get("contact_url") or "").strip() or DEFAULT_CONTACT_URL
+    settings["general"]["contact_url"] = contact_url
 
     base_url = (opts.get("base_url") or "").strip()
     if base_url:
