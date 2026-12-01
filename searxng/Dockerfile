@@ -1,11 +1,14 @@
 FROM docker.io/searxng/searxng:latest
 
-# Copy static settings that enable JSON format (used by upstream entrypoint)
-COPY settings.yml /etc/searxng/settings.yml
+# Base settings; the engine list and options are applied at startup by ha_config.py
+COPY settings.yml /usr/local/searxng/ha/settings.base.yml
+COPY ha_config.py /usr/local/searxng/ha/ha_config.py
+COPY run.sh /usr/local/searxng/ha/run.sh
+RUN chmod +x /usr/local/searxng/ha/run.sh
+
 ENV SEARXNG_SETTINGS_PATH=/etc/searxng/settings.yml
 
-# SearXNG listens on 8080 internally
 EXPOSE 8080
 
-# Use the base image's default entrypoint; our settings.yml is referenced via SEARXNG_SETTINGS_PATH
-
+# Generate settings.yml from /data/options.json, then hand over to the upstream entrypoint
+ENTRYPOINT ["/usr/local/searxng/ha/run.sh"]

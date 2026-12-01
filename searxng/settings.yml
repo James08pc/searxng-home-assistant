@@ -1,44 +1,33 @@
-use_default_settings:
-  engines:
-    keep_only:
-      - google
-      - duckduckgo
-      - brave
-      - bing
-      - wikipedia
-      - reddit
-      - github
-      - stackoverflow
-      - google news
-      - bing news
+# Base settings. Engines, safe_search, language, base_url and secret_key
+# are filled in at startup from the add-on options (see ha_config.py).
+use_default_settings: true
 
 general:
   debug: false
-  instance_name: "OSRS SearXNG"
+  instance_name: "SearXNG"
   contact_url: false
   enable_metrics: false
 
 search:
   safe_search: 0
   autocomplete: ""
-  default_lang: "en"
+  default_lang: "fr"
   max_page: 0
   formats:
     - html
     - json
 
 server:
-  secret_key: "osrs-searxng-secret-key-change-in-production"
+  secret_key: "generated-at-startup"
   limiter: false
+  public_instance: false
   image_proxy: true
   http_protocol_version: "1.1"
   method: "GET"
-  bind_address: "0.0.0.0"
-  port: 8080
 
 ui:
   static_use_hash: true
-  default_locale: "en"
+  default_locale: "fr"
   query_in_title: false
   infinite_scroll: false
   center_alignment: false
@@ -53,37 +42,3 @@ plugins:
     active: true
   searx.plugins.tracker_url_remover.SXNGPlugin:
     active: true
-
-engines:
-  - name: google
-    disabled: false
-    weight: 1.0
-  - name: google news
-    disabled: false
-    weight: 1.0
-  - name: duckduckgo
-    disabled: false
-    weight: 0.8
-  - name: brave
-    disabled: false
-    weight: 0.7
-  - name: bing
-    disabled: false
-    weight: 0.5
-  - name: bing news
-    disabled: false
-    weight: 0.8
-  - name: wikipedia
-    disabled: false
-    weight: 1.0
-  - name: reddit
-    disabled: false
-    weight: 0.7
-  - name: github
-    disabled: false
-    weight: 0.8
-  - name: stackoverflow
-    disabled: false
-    weight: 0.9
-
-

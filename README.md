@@ -1,42 +1,22 @@
-# SearXNG for Home Assistant
+# SearXNG pour Home Assistant
 
-Privacy-respecting metasearch engine for Home Assistant.
+Dépôt d'add-on Home Assistant pour [SearXNG](https://github.com/searxng/searxng),
+un métamoteur de recherche respectueux de la vie privée.
 
-## About
-
-Self-hosted SearXNG instance that provides web search capabilities to Home Assistant, replacing paid API services.
+Fork personnel de [tmoreton/searxng-home-assistant](https://github.com/tmoreton/searxng-home-assistant)
+avec une configuration en français et 35 moteurs configurables depuis l'interface de HA.
 
 ## Installation
 
-1. In Home Assistant, navigate to **Settings** → **Add-ons** → **Add-on Store**
-2. Click the ⋮ menu (top right) → **Check for updates**
-3. Find "SearXNG Search Engine" in the local add-ons
-4. Click **Install** → **Start**
-5. Enable **Start on boot**
+1. **Paramètres → Modules complémentaires → Boutique → ⋮ → Dépôts**
+2. Ajouter `https://github.com/James08pc/searxng-home-assistant`
+3. Installer **SearXNG Search Engine**, puis le démarrer.
+4. Ouvrir `http://homeassistant.local:8080`.
 
-## Configuration
+## Vérifier
 
-Configure the add-on in the **Configuration** tab:
-
-- **Safe Search**: Off (0), Moderate (1), or Strict (2)
-- **Enable Google**: Include Google search results
-- **Enable DuckDuckGo**: Include DuckDuckGo results
-- **Enable Brave**: Include Brave search results
-- **Enable Wikipedia**: Include Wikipedia articles
-- **Enable Reddit**: Include Reddit discussions
-- **Enable GitHub**: Include GitHub code search
-- **Enable Stack Overflow**: Include Stack Overflow results
-
-## Verify
-
-Test the API:
 ```bash
 curl 'http://homeassistant.local:8080/search?q=test&format=json'
 ```
 
-Or open http://homeassistant.local:8080 in your browser.
-
-## Support
-
-- [SearXNG Documentation](https://docs.searxng.org/)
-- [Home Assistant Add-ons](https://www.home-assistant.io/addons/)
+Voir [searxng/DOCS.md](searxng/DOCS.md) pour le détail des options.
